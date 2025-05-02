@@ -1,0 +1,294 @@
+/**
+ * =====================================================================
+ * CONFIGURACIÓN DE COLORES Y ESTILOS GLOBALES
+ * =====================================================================
+ *
+ * PALETA DE COLORES PRINCIPAL:
+ * --color-background: 255, 255, 255; (Blanco #FFFFFF)
+ * --color-header: 229, 255, 82; (Amarillo neón #E5FF52)
+ * --color-cta: 0, 114, 255; (Azul eléctrico #0072FF)
+ * --color-hover: 229, 255, 82; (Amarillo neón #E5FF52)
+ * --color-title: 0, 0, 0; (Negro #000000)
+ * --color-text: 0, 0, 0; (Negro #000000)
+ * --color-accent: 45, 166, 255; (Azul cielo claro #2DA6FF)
+ * --color-footer-text: 255, 167, 179; (Rosa intenso #FFA7B3)
+ *
+ * FUENTES:
+ * - Títulos: Bowlby One (importada desde Google Fonts)
+ * - Texto: Inter (importada desde Google Fonts)
+ *
+ * Para cambiar los colores, modifica los valores RGB en las variables CSS
+ * Para cambiar las fuentes, modifica los archivos en app/fonts.ts
+ *
+ * =====================================================================
+ */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --foreground-rgb: 0, 0, 0;
+  --background-start-rgb: 255, 255, 255;
+  --background-end-rgb: 255, 255, 255;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --foreground-rgb: 255, 255, 255;
+    --background-start-rgb: 0, 0, 0;
+    --background-end-rgb: 0, 0, 0;
+  }
+}
+
+body {
+  color: rgb(var(--foreground-rgb));
+  background: linear-gradient(to bottom, transparent, rgb(var(--background-end-rgb))) rgb(var(--background-start-rgb));
+}
+
+/* Hide scrollbar for Chrome, Safari and Opera */
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Hide scrollbar for IE, Edge and Firefox */
+.hide-scrollbar {
+  -ms-overflow-style: none; /* IE and Edge */
+  scrollbar-width: none; /* Firefox */
+}
+
+@layer utilities {
+  .hide-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .hide-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+:root {
+  /* Nueva paleta de colores */
+  --color-background: 255, 255, 255; /* Blanco #FFFFFF (cambiado de rosa pastel) */
+  --color-header: 229, 255, 82; /* Amarillo neón #E5FF52 (cambiado de blanco) */
+  --color-cta: 0, 114, 255; /* Azul eléctrico #0072FF */
+  --color-hover: 229, 255, 82; /* Amarillo neón #E5FF52 */
+  --color-title: 0, 0, 0; /* Negro #000000 */
+  --color-text: 0, 0, 0; /* Negro #000000 */
+  --color-accent: 45, 166, 255; /* Azul cielo claro #2DA6FF */
+  --color-footer-text: 255, 167, 179; /* Rosa intenso #FFA7B3 */
+
+  /* Colores antiguos mantenidos como referencia */
+  --foreground-rgb: 0, 0, 0;
+  --background-start-rgb: var(--color-background);
+  --background-end-rgb: var(--color-background);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --foreground-rgb: 255, 255, 255;
+    --background-start-rgb: 0, 0, 0;
+    --background-end-rgb: 0, 0, 0;
+  }
+}
+
+body {
+  color: rgb(var(--foreground-rgb));
+}
+
+@layer base {
+  body {
+    color: rgb(var(--color-text));
+    background: rgb(var(--color-background));
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-bowlby-one);
+    letter-spacing: -0.025em;
+    font-size: 75%; /* Reduce font size by 25% */
+    color: rgb(var(--color-title));
+  }
+
+  p {
+    font-family: var(--font-inter);
+    font-weight: 300;
+    font-size: 0.9rem; /* Slightly reduce paragraph text size */
+    color: rgb(var(--color-text));
+  }
+}
+
+/* Clases de utilidad para la nueva paleta de colores */
+.bg-vibrant {
+  background-color: rgb(var(--color-background));
+}
+
+.bg-header {
+  background-color: rgb(var(--color-header));
+}
+
+.bg-cta {
+  background-color: rgb(var(--color-cta));
+}
+
+.bg-hover {
+  background-color: rgb(var(--color-hover));
+}
+
+.bg-accent {
+  background-color: rgb(var(--color-accent));
+}
+
+.bg-pink {
+  background-color: #ffffff; /* Blanco (cambiado de rosa pastel) */
+}
+
+.text-title {
+  color: rgb(var(--color-title));
+}
+
+.text-body {
+  color: rgb(var(--color-text));
+}
+
+.text-accent {
+  color: rgb(var(--color-accent));
+}
+
+.text-dark {
+  color: rgb(var(--color-text));
+}
+
+.border-accent {
+  border-color: rgb(var(--color-accent));
+}
+
+.border-cta {
+  border-color: rgb(var(--color-cta));
+}
+
+/* Estilos para botones vibrantes */
+.btn-vibrant {
+  background-color: rgb(var(--color-cta));
+  color: white;
+  transition: all 0.3s ease;
+}
+
+.btn-vibrant:hover {
+  background-color: rgb(var(--color-hover));
+  color: rgb(var(--color-title)); /* Negro para contraste con amarillo neón */
+}
+
+.btn-outline {
+  background-color: transparent;
+  border: 1px solid rgb(var(--color-cta));
+  color: rgb(var(--color-cta));
+  transition: all 0.3s ease;
+}
+
+.btn-outline:hover {
+  background-color: rgba(var(--color-hover), 0.1);
+  border-color: rgb(var(--color-hover));
+  color: rgb(var(--color-title));
+}
+
+/* Estilos para secciones */
+.section-vibrant {
+  background-color: rgb(var(--color-background));
+  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.section-light {
+  background-color: rgb(var(--color-header));
+}
+
+.section-header {
+  background-color: rgb(var(--color-header));
+}
+
+/* Estilos para iconos */
+.icon-accent {
+  color: rgb(var(--color-accent));
+}
+
+/* Footer específico */
+.footer {
+  background-color: rgb(0, 0, 0);
+  color: rgb(var(--color-footer-text));
+}
+
+.footer a {
+  color: rgb(var(--color-footer-text));
+}
+
+.footer a:hover {
+  color: white;
+}
+
+/* Animación de glitch para el header */
+@keyframes glitch {
+  0% {
+    transform: translate(0);
+  }
+  20% {
+    transform: translate(-2px, 1px);
+  }
+  40% {
+    transform: translate(-1px, -1px);
+  }
+  60% {
+    transform: translate(1px, 1px);
+  }
+  80% {
+    transform: translate(1px, -1px);
+  }
+  100% {
+    transform: translate(-1px, 1px);
+  }
+}
+
+/* Animación para elementos flotantes */
+@keyframes float {
+  0% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+  100% {
+    transform: translateY(0px);
+  }
+}
+
+/* Efecto de desenfoque para elementos de fondo */
+.blur-backdrop {
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+/* Prevenir zoom y mantener la integridad del diseño */
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Asegurar que los elementos interactivos tengan tamaño adecuado para móvil */
+button,
+a,
+input,
+select,
+textarea {
+  min-height: 44px; /* Tamaño mínimo recomendado para elementos táctiles */
+  min-width: 44px;
+}
+
+@media (max-width: 768px) {
+  html {
+    overflow-x: hidden;
+    position: relative;
+    width: 100%;
+  }
+}

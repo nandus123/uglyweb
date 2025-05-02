@@ -1,0 +1,22 @@
+/* Estilos adicionales para prevenir zoom en dispositivos móviles */
+html,
+body {
+  touch-action: pan-y;
+  -ms-touch-action: pan-y;
+  overscroll-behavior: none;
+}
+
+/* Prevenir zoom en elementos interactivos */
+input,
+select,
+textarea,
+button {
+  font-size: 16px; /* Previene zoom automático en iOS */
+}
+
+/* Prevenir comportamientos de zoom en Safari */
+@supports (-webkit-touch-callout: none) {
+  body {
+    -webkit-text-size-adjust: none;
+  }
+}
